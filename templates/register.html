@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Flask</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row" style="margin-top: 40px">
+            <div class="col-sm-6">
+                <h2>Register</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="uname">Username:</label>
+                        <input type="text" name="uname" class="form-control" id="uname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mail">Email:</label>
+                        <input type="email" name="mail" class="form-control" id="mail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passw">Password:</label>
+                        <input type="password" name="passw" class="form-control" id="passw" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-default">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const username = document.querySelector('input[name="uname"]').value.trim();
+            const email = document.querySelector('input[name="mail"]').value.trim();
+            const password = document.querySelector('input[name="passw"]').value;
+
+            let error = '';
+
+            if (!username) {
+                error = 'Имя пользователя обязательно.';
+            } else if (!email || !email.includes('@')) {
+                error = 'Введите корректный email.';
+            } else if (!password || password.length < 6) {
+                error = 'Пароль должен быть не короче 6 символов.';
+            }
+
+            if (error) {
+                e.preventDefault();
+                alert(error);
+            }
+        });
+    </script>
+</body>
+</html>
